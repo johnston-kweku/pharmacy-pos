@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drug List</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+          <link rel="shortcut icon" href="{% static 'images/pharmacy.png' %}" type="image/x-icon">
+
+</head>
+
+<body class="min-h-screen pt-28 bg-blue-950 text-white" 
+style="background-image: url('{% static "images/drug.jpg" %}');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;">
+        
+     <nav class="fixed top-0 left-0 w-full bg-gray-600 shadow z-50  mt-4 rounded-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+
+        <!-- Left: Welcome -->
+        {% if user.is_authenticated %}
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <p class="font-bold text-white text-lg sm:text-xl md:text-2xl ">
+            Welcome, {{ user.username }}!
+          </p>
+          <p class="font-bold text-sm sm:text-base md:text-lg border rounded-full px-3 py-1 text-black bg-gray-200">
+            {{ user.role }}
+          </p>
+        </div>
+        {% endif %}
+
+        <!-- Right: Actions -->
+        <div class="flex items-center gap-2">
+            <a href="{% url 'crack:add_drug' %}" class="bg-blue-500 text-white px-3 py-2 rounded-lg font-bold shadow hover:shadow-lg hover:bg-green-400 hover:scale-105 transition-transform duration-200">
+                Add Drugs
+            </a>
+            <a href="{% url 'user:manage' %}" class="bg-blue-500 text-white px-3 py-2 rounded-lg font-bold shadow hover:shadow-lg hover:bg-green-400 hover:scale-105 transition-transform duration-200">
+                Manage Users
+            </a>
+            <a href="{% url 'crack:sales' %}" class="bg-blue-500 text-white px-3 py-2 rounded-lg font-bold shadow hover:shadow-lg hover:bg-green-400 hover:scale-105 transition-transform duration-200">
+                View Sales
+            </a>
+          {% if user.is_authenticated %}
+          
+            {% if user.is_manager or user.is_superuser %}
+            <a href="{% url 'user:create_user' %}" 
+               class="bg-blue-500 text-white px-3 py-2 rounded-lg font-bold shadow hover:shadow-lg hover:bg-green-400 hover:scale-105 transition-transform duration-200">
+               Create User
+            </a>
+            {% if not request.resolver_match.url_name == 'drug_list'%}   
+            <a href="{% url 'crack:drug_list' %}" class="bg-blue-500 text-white py-2 font-bold shadow hover:bg-green-400
+            hover:scale-105 transition-transform duration-200 rounded-lg px-3">
+              See Drugs</a>
+              {% else %}
+              <a href="{% url 'crack:manager' %}" class="bg-blue-500 text-white py-2 font-bold shadow hover:bg-green-400 
+            hover:scale-105 transition-transform duration-200 rounded-lg px-3">
+                Dashboard
+            </a>
+            {% endif %}
+            {% endif %}
+
+
+            <a href="{% url 'user:logout' %}" 
+               class="bg-gray-500 text-white px-3 py-2 font-bold rounded-lg flex items-center gap-1 hover:bg-red-700 hover:scale-105 transition-transform duration-200">
+               Logout
+            </a>
+
+          {% else %}
+            <a href="{% url 'user:login' %}" class="bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+              Login
+            </a>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+
+<div class="w-full max-w-6xl mx-auto px-4">
+
+   <div class="mb-6 flex gap-2 mx-8 space-x-2">
+    <input type="text" id="searchInput" placeholder="Search Drugs..." class="border-2 
+    w-full rounded-full text-white font-bold p-4 hover:scale-105 transition bg-gray-800 focus:outline-none focus:ring-2
+    focus:ring-green-500">
+</div>
+
+
+
+<table class="border-2 w-full bg-gray-800 rounded-xl overflow-hidden">
+    <thead class="bg-gray-700 text-green-400">
+
+        <tr >
+            <th class="p-3">ID</th>
+            <th class="text-center">Drug</th>
+            <th>Wholesale ¢</th>
+            <th>Retail ¢</th>
+            <th>Inventory</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+{% for drug in drugs %}
+<form method="post" class="update-form">
+    {% csrf_token %}
+    <tr class="border-2 bg-gray-700 drug-row">
+        <td class=" p-2">{{drug.id}}</td>
+        <td class=" p-2 font-bold">{{drug.name}}</td>
+        <td class=" p-2">
+            <input class="w-full bg-gray-200 rounded-lg  p-1 text-black" type="number" step="0.01" name="wholesale_price" value="{{drug.wholesale_price}}">
+        </td>
+        <td class=" p-2">
+            <input class="w-full bg-gray-200 rounded-lg p-1 text-black" type="number" step="0.01" name="retail_price" value="{{drug.retail_price}}">
+        </td>
+        <td class=" p-2">
+            <input class="w-full bg-gray-200 rounded-lg  p-1 text-black" type="number" name="inventory" value="{{drug.inventory}}">
+        </td>
+        <td class="p-2 flex gap-2">
+
+    <input type="hidden" name="drug_id" value="{{ drug.id }}">
+
+    <button type="submit"
+        class="bg-green-400 rounded-lg hover:bg-green-600 font-bold p-2 w-full transition
+        shadow-lg shadow-green-400/50 active:scale-95">
+        Update
+    </button>
+
+    {% if user.is_manager or user.is_superuser %}
+    <button type="button"
+        class="delete-btn bg-red-500 hover:bg-red-700 text-white font-bold p-2 rounded-lg transition
+        shadow-lg shadow-red-500/50"
+        data-id="{{ drug.id }}">
+        Delete
+    </button>
+    {% endif %}
+
+</td>
+
+
+    </tr>
+</form>
+{% endfor %}
+</table>
+</div>
+
+<script>
+// CSRF helper
+function getCookie(name) {
+    let cookieValue = null;
+    document.cookie.split(";").forEach(cookie => {
+        cookie = cookie.trim();
+        if (cookie.startsWith(name + "=")) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        }
+    });
+    return cookieValue;
+}
+const csrftoken = getCookie("csrftoken");
+
+// AJAX form submit
+document.querySelectorAll(".update-form").forEach(form => {
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const btn = this.querySelector("button");
+        const row = this.querySelector("tr");
+        const formData = new FormData(this);
+
+        fetch("", {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": csrftoken,
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {  // 🔥 matches Django
+                btn.textContent = "Saved ✓";
+                btn.classList.replace("bg-green-400", "bg-blue-500");
+                row.classList.add("bg-green-900");
+
+                setTimeout(() => {
+                    btn.textContent = "Update";
+                    btn.classList.replace("bg-blue-500", "bg-green-400");
+                    row.classList.remove("bg-green-900");
+                }, 1200);
+            }
+        });
+    });
+});
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", function () {
+  const searchTerm = this.value.toLowerCase().trim();
+  const rows = document.querySelectorAll(".drug-row");
+
+  rows.forEach(row => {
+    const drugName = row.children[1].textContent.toLowerCase();
+
+    if (drugName.includes(searchTerm)) {
+      row.style.display = "";
+    } else {
+      row.style.display = "none";
+    }
+  });
+});
+
+document.querySelectorAll(".delete-btn").forEach(btn => {
+    btn.addEventListener("click", function () {
+
+        if (!confirm("Delete this drug?")) return;
+
+        const drugId = this.dataset.id;
+        const row = this.closest("tr");
+
+        fetch("{% url 'crack:delete_drug' %}", {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": csrftoken,
+                "X-Requested-With": "XMLHttpRequest",
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: `drug_id=${drugId}`
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                row.style.transition = "opacity 2s ease";
+                row.style.opacity = "0";
+                setTimeout(() => row.remove(), 2000);
+            }
+        });
+    });
+});
+
+</script>
+
+</body>
+</html>

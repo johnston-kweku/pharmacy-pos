@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Receipt</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+          <link rel="shortcut icon" href="{% static 'images/pharmacy.png' %}" type="image/x-icon">
+
+</head>
+
+<body class="bg-gray-100 flex justify-center p-10">
+
+<div class="bg-white w-200 p-6 rounded shadow-lg text-sm">
+
+    <h1 class="text-center text-xl font-bold mb-2">PHARMACY RECEIPT</h1>
+    <p class="text-center text-gray-500 mb-4">Thank you for your purchase</p>
+
+    <hr class="mb-3">
+
+    <p><strong>Sale Type:</strong>
+    {% if sale.seller.role == 'WHOLESALER'%}
+    Wholesale
+    {% elif sale.seller.role == 'RETAILER' %}
+    Retail
+    {% endif %}
+</p>
+    <p><strong>Receipt ID:</strong> {{ sale.id }}</p>
+    <p><strong>Date:</strong> {{ sale.date }}</p>
+    <p><strong>Seller:</strong> {{ sale.seller.username }}</p>
+    {% if sale.customer %}
+<p><strong>Customer:</strong> {{ sale.customer.name }}</p>
+<p><strong>Phone:</strong> {{ sale.customer.number }}</p>
+{% else %}
+<p><strong>Customer:</strong> Walk-in</p>
+{% endif %}
+
+    <hr class="my-3">
+
+    <table class="w-full text-xs">
+        <thead>
+            <tr class="border-b">
+                <th class="text-left">Drug</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for item in items %}
+            <tr>
+                <td>{{ item.drug.name }}</td>
+                <td class="text-center">{{ item.quantity }}</td>
+                <td class="text-center">¢{{ item.price_at_sale }}</td>
+                <td class="text-center">¢{{ item.subtotal }}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <hr class="my-3">
+
+    <div class="flex justify-between font-bold text-lg">
+        <span>Total:</span>
+        <span>¢{{ total }}</span>
+    </div>
+
+    <button onclick="window.print()"
+        class="mt-4 w-full bg-black text-white py-2 rounded">
+        Print Receipt
+    </button>
+    {% if request.user.is_superuser or request.user.is_manager %}
+    <a href="{% url 'crack:manager' %}"
+    class="inline-block text-center my-2 w-full bg-black text-white py-2 rounded">Back to Dashboard</a>
+    {% elif sale.seller.role == 'WHOLESALER' %}
+    <a href="{% url 'crack:wholesaler' %}"
+    class="inline-block text-center my-2 w-full bg-black text-white py-2 rounded">
+    Back to Dashboard</a>
+    {% elif  sale.seller.role == 'RETAILER' %}
+    <a href="{% url 'crack:retailer' %}"
+    class="inline-block text-center my-2 w-full bg-black text-white py-2 rounded">Back to Dashboard</a>
+    {% endif %}
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+{% extends 'crack/base.html'%}
+{% block content %}
+{% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 m-12">
+
+        <div class="bg-gray-700 text-white flex  flex-col justify-center items-center rounded-lg shadow hover:shadow-2xl hover:scale-105 transition">
+            <div class="m-4">
+
+                <h1 class="px-4 flex flex-col font-bold text-2xl">Total Drugs
+                    <span class="flex justify-center items-center py-4">
+                        💊
+                    </span>
+                </h1>
+                
+                <p class="py-8 font-bold text-xl flex justify-center items-center">{{total_drugs}}</p>
+            </div>
+        </div>
+        <div class="bg-gray-700 text-white flex  flex-col justify-center items-center rounded-lg shadow hover:shadow-2xl  hover:scale-105 transition">
+            <div class="m-4">
+
+                <h1 class="px-4 flex flex-col font-bold text-2xl">
+                    Total Inventory
+                    <span class="flex justify-center items-center">
+                            📋
+                    </span>
+
+                </h1>
+                <span class="p-4 flex items-center">
+                </span>
+                <p class="py-8 font-bold text-xl flex justify-center items-center">{{total_inventory}}</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-700 text-white flex  flex-col justify-center items-center 
+        rounded-lg shadow hover:shadow-2xl  
+        transition ">
+            <div class="m-4">
+                <h1 class="px-4 flex flex-col justify-center items-center font-bold text-2xl">
+                    Low Stock Drugs
+                    <span class="flex justify-center items-center">
+                        📉
+                    </span>
+
+                </h1>
+                <p class="text-red-700 font-bold flex justify-center items-center">
+                    {{low_stock_drugs_count}}
+                </p>
+                <div class="flex justify-center items-center w-full mx-4 select-none">
+
+                    <table class="w-full rounded-xl overflow-hidden">
+                        <thead class="bg-gray-400 rounded-lg text-green-300">
+                            <tr class=" rounded-xl overflow-hidden">
+                                <th class=" p-2">Drug</th>
+                                <th class=" p-2">Quantity left</th>
+                            </tr>
+                        </thead>
+                        {% for drug in low_stock_drugs %}
+                        <tr>
+                            <td class="shadow-xl hover:shadow-red-500/50  bg-gray-900 p-2 hover:scale-105 transition text-center text-red-400 font-bold">{{drug.name}}</td>
+                            <td class="shadow-xl hover:shadow-red-500/50  bg-gray-900 p-2 hover:scale-105 transition flex justify-center items-center text-red-400 font-bold">{{drug.inventory}}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="bg-gray-700 text-white flex  flex-col justify-center items-center 
+        rounded-lg shadow hover:shadow-2xl transition ">
+        
+        <div class="m-4 col-span-1 md:col-span-2">
+            <h1 class="px-4 flex flex-col font-bold text-2xl  justify-center items-center">
+                Recent Stock
+                <span class="flex justify-center items-center">
+                    🕓
+                </span>
+            </h1>
+            
+            {% for stock in recent_stock%}
+            <div class="hover:scale-105 transition bg-gray-600 my-4
+            rounded-xl shadow-xl hover:shadow-2xl p-4 w-full flex grow flex-col md:flex-row justify-start space-x-3" >
+            
+            <p class="font-bold">
+                Drug added: {{stock.drug.name}}  
+            </p>
+            <p class="font-bold">
+                Added by: {{stock.added_by}} 
+            </p>
+            <p class="font-bold">
+                Date added: {{stock.date_added}}
+            </p>
+        </div>
+        {% empty %}
+        <p class="text-green-300 font-bold flex justify-center items-center">
+            No drugs to show
+        </p>
+        {% endfor %}
+    </div>
+    
+</div>
+
+</div>
+
+{% endblock content %}
+
+

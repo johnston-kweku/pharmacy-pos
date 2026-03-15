@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "dev": "postcss static/src/input.css -o static/css/style.css --watch",
+    "build": "postcss static/src/input.css -o static/css/style.css"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "postcss-cli": "^10.1.0",
+    "autoprefixer": "^10.4.20"
+  }
+}

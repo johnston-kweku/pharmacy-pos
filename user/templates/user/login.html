@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+          <link rel="shortcut icon" href="{% static 'images/pharmacy.png' %}" type="image/x-icon">
+
+</head>
+<body class="bg-gray-900 flex justify-center items-center min-h-screen">
+    <div class="text-blck border rounded-lg p-4 bg-white shadow-lg w-96">
+
+        <form method="post" class="flex flex-col gap-4 mt-16 pl-2">
+            {% csrf_token %}
+            
+            <div class="field">
+                <label for="{{ form.username.id_for_label }}"
+                class="text-black  font-bold text-2xl font-sans"
+                >Username</label>
+                <input type="text"
+                class="rounded-lg shadow-lg hover:shadow-2xl hover:scale-105 transition p-3 w-80 focus:outline-none focus:ring-2 focus:ring-green-500" 
+                name="{{ form.username.html_name }}" 
+                id="{{ form.username.id_for_label }}" 
+                value="{{ form.username.value|default_if_none:'' }}" />
+                {% for error in form.username.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            
+            <div class="field">
+                <label for="{{ form.password.id_for_label }}"
+                                class="text-black  font-bold text-2xl font-sans"
+                        >Password</label>
+                <input type="password" 
+                class="rounded-lg hover:scale-105 shadow-lg hover:shadow-2xl transition p-3 w-80 focus:outline-none focus:ring-2 focus:ring-green-500"
+                name="{{ form.password.html_name }}" 
+                id="{{ form.password.id_for_label }}" />
+                {% for error in form.password.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            
+            <div class="field">
+                <label for="{{ form.role.id_for_label }}"
+                                class="text-black  font-bold text-2xl font-sans"
+                            >Role</label>
+                <select name="{{ form.role.html_name }}" id="{{ form.role.id_for_label }}" 
+                class="rounded-lg hover:scale-105 shadow-lg hover:shadow-2xl transition p-2 w-80 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    {% for value, label in form.role.field.choices %}
+                    <option value="{{ value }}" {% if form.role.value == value %}selected{% endif %} class="bg-blue-400">
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+                {% for error in form.role.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            
+            <button type="submit" class="bg-gray-500 text-white font-bold py-2 px-4 rounded hover:bg-purple-700 hover:scale-105 transition">
+            Login
+        </button>
+            <button type="reset" class="bg-gray-500 text-white font-bold py-2 px-4 rounded hover:bg-purple-700 hover:scale-105  hover:-rotate-180 transition duration-500">
+                Reset
+            </button>
+        </form>
+    </div>
+        
+    </body>
+    </html>

@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <title>Create User</title>
+        <link rel="shortcut icon" href="{% static 'images/pharmacy.png' %}" type="image/x-icon">
+
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+
+  <div class="bg-gray-800 p-10 rounded-2xl shadow-lg w-full max-w-md">
+    <h1 class="text-3xl font-bold text-white mb-6 text-center">Create New User</h1>
+
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+
+      <!-- Username -->
+      <div>
+        <label for="id_username" class="block text-white font-semibold mb-1">Username</label>
+        <input type="text" name="username" id="id_username" placeholder="Enter username"
+               class="w-full p-3 bg-white rounded-lg font-bold border-t-amber-700 border-gray-600 text-black focus:outline-none focus:ring-2 focus:ring-green-500"
+               value="{{ form.username.value|default:'' }}">
+        {% if form.username.errors %}
+          <p class="text-red-500 text-sm mt-1">{{ form.username.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="id_password" class="block text-white font-semibold mb-1">Password</label>
+        <input type="password" name="password" id="id_password" placeholder="Enter password"
+               class="w-full p-3 bg-white font-bold rounded-lg border border-gray-600 text-black focus:outline-none focus:ring-2 focus:ring-green-500">
+        {% if form.password.errors %}
+          <p class="text-red-500 text-sm mt-1">{{ form.password.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Role -->
+      <div>
+        <label for="id_role" class="block text-white font-semibold mb-1">Role</label>
+        <select name="role" id="id_role"
+                class="w-full p-3 rounded-lg border border-gray-600 bg-white text-black focus:outline-none focus:ring-2 focus:ring-green-500">
+          <option value="">Select role</option>
+          <option value="MANAGER" {% if form.role.value == "manager" %}selected{% endif %}>Manager</option>
+          <option value="WHOLESALER" {% if form.role.value == "wholesaler" %}selected{% endif %}>Wholesaler</option>
+          <option value="RETAILER" {% if form.role.value == "retailer" %}selected{% endif %}>Retailer</option>
+        </select>
+        {% if form.role.errors %}
+          <p class="text-red-500 text-sm mt-1">{{ form.role.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-between items-center mt-6">
+        <button type="submit"
+                class="bg-green-500 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-600 transition">
+          Create User
+        </button>
+        <button type="reset"
+                class="bg-gray-500 text-white font-bold px-6 py-3 rounded-lg hover:bg-gray-600 transition">
+          Reset
+        </button>
+      </div>
+
+    </form>
+
+    <p class="text-gray-300 mt-6 text-center">
+      Already have an account? <a href="{% url 'user:login' %}" class="text-green-500 hover:underline">Login</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

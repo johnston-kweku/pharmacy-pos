@@ -1,0 +1,40 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:pipenv",
+    "python-envs.pythonProjects": [],
+    "[html]": {
+        "editor.defaultFormatter": "vscode.html-language-features"
+    },
+    "editor.quickSuggestions": {
+        "other": true,
+        "comments": false,
+        "strings": true
+    },
+    "[django-html]": {
+        "editor.defaultFormatter": "vscode.html-language-features",
+        "emmet.syntaxProfiles": {
+            "django-html": "html"
+        }
+    },
+    "emmet.includeLanguages": {
+        "django-html": "html"
+    }
+    ,
+    "emmet.triggerExpansionOnTab": true,
+    "emmet.showAbbreviationSuggestions": true
+,
+    "files.associations": {
+        "*.html": "html"
+    },
+    "html.suggest.html5": true,
+    "html.format.enable": true
+,
+    {
+  "css.validate": false,
+  "tailwindCSS.includeLanguages": {
+    "django-html": "html",
+    "javascript": "javascript",
+    "html": "html"
+  }
+    },
+
+}
